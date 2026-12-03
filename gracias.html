@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenido a RENACER 2027</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#07080B;--ti1:#E8EAED;--ti4:#9AA3AF;--ember:#FF6A2B;--gold:#D9B26A}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px;color:var(--ti1);font:17px/1.7 Manrope,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 120%,var(--ember),#5a1f0b 35%,var(--ink) 70%)}
+h1{font:400 clamp(2.8rem,9vw,6rem)/1 "Instrument Serif",Georgia,serif;margin:0 0 20px;text-wrap:balance}
+h1 i{color:var(--gold)}
+p{max-width:46ch;margin:0 auto 18px;color:var(--ti1);opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:18px 32px;margin-top:16px;background:#25D366;color:#07240f;font-weight:700;text-decoration:none;border-radius:2px}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.d{margin-top:32px;font-size:15px;color:var(--ti4)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ya estás dentro.<br><i>Tu renacer empieza aquí.</i></h1>
+  <p>Gracias por inscribirte a RENACER 2027. Entra ahora al grupo de WhatsApp: ahí recibirás el enlace de acceso y las indicaciones para el taller.</p>
+  <a class="btn" id="wa" href="https://chat.whatsapp.com/GgUineyr0bTKTvZWfYL3m8?mode=gi_t" rel="noopener">Unirme al grupo de WhatsApp →</a>
+  <p class="d">Sábado 26 de diciembre de 2026 · 7:00 a.m. (centro de México)</p>
+</main>
+<script>
+{ const WA_GROUP = "https://chat.whatsapp.com/GgUineyr0bTKTvZWfYL3m8?mode=gi_t";
+  document.getElementById('wa').href = WA_GROUP; }
+</script>
+</body>
+</html>
