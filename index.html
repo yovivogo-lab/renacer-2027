@@ -45,29 +45,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </header>
 
 <style>
-.hero{position:relative;min-height:100svh;display:grid;place-items:end center;overflow:hidden;isolation:isolate;padding-bottom:clamp(32px,6vh,64px)}
-.hero::before{content:"";position:absolute;inset:auto -20% -30% -20%;height:90%;background:radial-gradient(ellipse at 50% 100%,rgba(255,106,43,.45),rgba(229,82,26,.12) 40%,transparent 70%);z-index:-2}
-.title{position:absolute;top:clamp(90px,14vh,150px);left:0;right:0;text-align:center;z-index:-1}
-.title h1{font-size:clamp(4.2rem,19vw,17rem);line-height:.82;letter-spacing:-.02em;color:var(--ti1);opacity:0;animation:rise 2.2s .6s cubic-bezier(.2,.7,.2,1) forwards}
-.title .yr{display:block;text-align:right;padding-right:max(9vw,24px);font:italic 400 clamp(2rem,7vw,5.5rem)/1 var(--serif);color:var(--gold);margin-top:.15em;opacity:0;animation:rise 1.8s 1.4s ease-out forwards}
-.fig{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(78svh,900px);z-index:0;opacity:0;animation:fadeUp 2s 1s ease-out forwards}
-.fig::before{content:"";position:absolute;left:-30%;right:-30%;top:10%;bottom:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,106,43,.28),transparent 62%);z-index:-1}
-.fig img{height:100%;width:auto;display:block;filter:grayscale(.35) contrast(1.1) brightness(.85);-webkit-mask:linear-gradient(#000 55%,transparent 96%);mask:linear-gradient(#000 55%,transparent 96%)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4vh,48px);overflow:hidden;isolation:isolate;padding:clamp(96px,14vh,140px) 20px clamp(48px,8vh,88px)}
+.hero::before{content:"";position:absolute;left:-20%;right:-20%;top:30%;bottom:-20%;background:radial-gradient(ellipse at 50% 55%,rgba(255,106,43,.38),rgba(229,82,26,.1) 40%,transparent 70%);z-index:-2}
+.title{text-align:center;position:relative;z-index:2}
+.title h1{font-size:clamp(4.2rem,17vw,14rem);line-height:.82;letter-spacing:-.02em;color:var(--ti1);opacity:0;animation:rise 2.2s .6s cubic-bezier(.2,.7,.2,1) forwards}
+.title .yr{display:block;font:italic 400 clamp(2rem,6vw,4.5rem)/1 var(--serif);color:var(--gold);margin-top:.15em;opacity:0;animation:rise 1.8s 1.2s ease-out forwards}
+.poster{position:relative;z-index:2;width:min(600px,100%);opacity:0;animation:rise 2s 1.6s ease-out forwards}
+.poster::before{content:"";position:absolute;inset:-12%;background:radial-gradient(circle,rgba(255,106,43,.35),transparent 65%);z-index:-1}
+.poster img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(217,178,106,.35),0 40px 100px rgba(0,0,0,.7)}
 #embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 45%,rgba(7,8,11,.55) 68%,rgba(7,8,11,.95) 92%);pointer-events:none}
-.info{position:relative;z-index:2;text-align:center;padding:0 20px;opacity:0;animation:rise 1.6s 2.2s ease-out forwards}
-.info p{margin:0 auto 22px;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ti1);text-shadow:0 2px 20px #000}
+.info{position:relative;z-index:2;text-align:center;opacity:0;animation:rise 1.6s 2.2s ease-out forwards}
+.info p{margin:0 auto 22px;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ti1)}
 .when{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:15px;color:var(--ti4);margin-top:20px}.when b{color:var(--ti1);font-weight:500}
 .bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:12vh;background:#000;z-index:30;animation:open 2s .2s cubic-bezier(.7,0,.2,1) forwards}
 .bars::before{top:0}.bars::after{bottom:0}
-@keyframes open{to{height:0}}@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes fadeUp{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translateX(-50%)}}
-@media(max-width:600px){.fig{height:60svh}.title{top:96px}.title .yr{text-align:center;padding-right:0}}
+@keyframes open{to{height:0}}@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 </style>
 <section class="hero bars" id="top">
   <div class="title"><h1>RENACER</h1><span class="yr">2027</span></div>
-  <div class="fig"><img src="img/abraham-retrato.webp" alt="Abraham Rodríguez" width="785" height="1800"></div>
-  <div class="shade" aria-hidden="true"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
+  <figure class="poster" style="margin:0"><a class="pay" href="#inscripcion" aria-label="Reserva tu lugar en RENACER 2027"><img src="img/renacer-flyer.webp" alt="RENACER 2027, Taller Cierre de Ciclos 2026 con Abraham Rodríguez. Sábado 26 de diciembre de 2026, duración 3 horas." width="1199" height="1312"></a></figure>
   <div class="info">
     <p>Un taller de 3 horas para soltar lo que pesó en 2026<br>y entrar a 2027 desde el propósito, no desde la herida.</p>
     <a class="btn pay" href="#inscripcion">Quiero renacer <span>→</span></a>
